@@ -4,6 +4,7 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
       "nvim-lua/plenary.nvim",
+      "sainnhe/gruvbox-material",
     },
     opts = {
       keywords = {
@@ -13,12 +14,12 @@ return {
         QUESTION = { icon = "?", color = "warning", alt = { "RESEARCH" } },
       },
       colors = {
-        error = { "DiagnosticError", "ErrorMsg", "#DC2626" },
-        warning = { "DiagnosticWarn", "WarningMsg", "#FBBF24" },
-        info = { "DiagnosticInfo", "#2563EB" },
-        hint = { "DiagnosticHint", "#10B981" },
+        error = { "GruvBoxPurple", "DiagnosticError", "ErrorMsg", "#DC2626" },
+        warning = { "GruvBoxYellow", "DiagnosticWarn", "WarningMsg", "#FBBF24" },
+        info = { "GruvBoxBlue", "DiagnosticInfo", "#2563EB" },
+        hint = { "GruvBoxBlue", "DiagnosticHint", "#10B981" },
         default = { "Identifier", "#7C3AED" },
-        test = { "Identifier", "#FF00FF" },
+        test = { "GruvBoxAqua", "Identifier", "#FF00FF" },
       },
       merge_keywords = true,
       highlight = {
