@@ -9,17 +9,17 @@ return {
   },
 
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "sainnhe/gruvbox-material",
     lazy = false, -- make sure we load this during startup if it is your main colorscheme
     priority = 1000, -- make sure to load this before all the other start plugins
-    opts = {
-      flavour = "mocha",
-      styles = { comments = {} }, -- no italic comments
-    },
-    config = function(_, opts)
-      require("catppuccin").setup(opts)
-      vim.cmd.colorscheme("catppuccin")
+    init = function()
+      vim.g.gruvbox_material_foreground = "material"
+      vim.g.gruvbox_material_background = "soft"
+      vim.g.gruvbox_material_disable_italic_comment = 1
+      vim.g.termguicolors = true
+    end,
+    config = function()
+      vim.cmd.colorscheme("gruvbox-material")
       vim.api.nvim_set_hl(0, "Todo", {})
     end,
   },
@@ -52,13 +52,18 @@ return {
     "nvim-lualine/lualine.nvim",
     dependencies = {
       "kyazdani42/nvim-web-devicons",
-      "catppuccin",
+      "sainnhe/gruvbox-material",
     },
     config = function()
       local lualine = require("lualine")
       local lazy_status = require("lazy.status") -- to configure lazy pending updates count
 
-      local palette = require("catppuccin.palettes").get_palette("mocha")
+      local configuration = vim.fn["gruvbox_material#get_configuration"]()
+      local palette = vim.fn["gruvbox_material#get_palette"](
+        configuration.background,
+        configuration.foreground,
+        configuration.colors_override
+      )
 
       lualine.setup({
         sections = {
@@ -70,7 +75,7 @@ return {
             {
               lazy_status.updates,
               cond = lazy_status.has_updates,
-              color = { fg = palette.peach },
+              color = { fg = palette.orange[1] },
             },
           },
         },
