@@ -3,19 +3,13 @@ return {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
     dependencies = {
-      "sainnhe/gruvbox-material",
+      "catppuccin",
     },
     lazy = false,
     config = function()
-      -- Gruvbox material color customization
-      local configuration = vim.fn["gruvbox_material#get_configuration"]()
-      local palette = vim.fn["gruvbox_material#get_palette"](
-        configuration.background,
-        configuration.foreground,
-        configuration.colors_override
-      )
+      local palette = require("catppuccin.palettes").get_palette("mocha")
 
-      vim.api.nvim_set_hl(0, "@variable.php", { fg = palette.blue[1] })
+      vim.api.nvim_set_hl(0, "@variable.php", { fg = palette.blue })
 
       -- Install parsers
       require("nvim-treesitter").install(require("config.packs").get_parsers())

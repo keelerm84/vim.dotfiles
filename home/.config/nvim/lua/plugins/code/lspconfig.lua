@@ -10,8 +10,14 @@ return {
         config = function()
           require("mason").setup()
 
+          -- Mason has no linux-arm64 builds of these tools.
+          local no_arm64 = { clangd = true, starpls = true, checkmake = true, fourmolu = true }
+          local is_arm64 = vim.uv.os_uname().machine == "aarch64"
+
           require("mason-tool-installer").setup({
-            ensure_installed = require("config.packs").get_mason_tools(),
+            ensure_installed = vim.tbl_filter(function(tool)
+              return not (is_arm64 and no_arm64[tool])
+            end, require("config.packs").get_mason_tools()),
           })
 
           require("mason-lspconfig").setup()
