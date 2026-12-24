@@ -74,7 +74,7 @@ language_packs = {}
 
 | Pack | Tools included |
 |------|---------------|
-| `bash` | bashls, beautysh, shfmt |
+| `bash` | bashls, shfmt |
 | `brightscript` | bright_script, brighterscript-formatter |
 | `c` | clangd |
 | `csharp` | omnisharp |
@@ -97,7 +97,7 @@ language_packs = {}
 | `python` | ruff, pyright, black, isort, neotest-python |
 | `ruby` | rubocop, neotest-rspec |
 | `rust` | rust_analyzer, rustaceanvim |
-| `shell` | beautysh, shfmt |
+| `shell` | shfmt |
 | `sql` | sqlls, sqlfluff |
 | `starlark` | starpls |
 | `swift` | swift parser |

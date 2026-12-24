@@ -5,8 +5,8 @@ local BASE_PARSERS = { "vim", "vimdoc" }
 
 local languages = {
   bash = {
-    mason = { "bashls", "beautysh", "shfmt" },
-    formatters = { sh = { "beautysh", "shfmt" }, zsh = { "shfmt" } },
+    mason = { "bashls", "shfmt" },
+    formatters = { sh = { "shfmt" }, zsh = { "shfmt" } },
     linters = {},
     parsers = { "bash" },
   },
@@ -143,8 +143,8 @@ local languages = {
     parsers = { "rust" },
   },
   shell = {
-    mason = { "beautysh", "shfmt" },
-    formatters = { sh = { "beautysh", "shfmt" }, zsh = { "shfmt" } },
+    mason = { "shfmt" },
+    formatters = { sh = { "shfmt" }, zsh = { "shfmt" } },
     linters = {},
     parsers = { "bash" },
   },
