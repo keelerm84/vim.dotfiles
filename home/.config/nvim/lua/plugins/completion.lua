@@ -2,6 +2,7 @@ return {
   {
     "L3MON4D3/LuaSnip",
     version = "v2.*",
+    lazy = true, -- loaded by nvim-cmp
     config = function()
       require("luasnip.loaders.from_lua").load({
         paths = vim.fn.stdpath("config") .. "/lua/snippets",

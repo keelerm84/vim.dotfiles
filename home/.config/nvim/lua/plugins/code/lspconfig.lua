@@ -2,13 +2,14 @@ return {
   { "neovim/nvim-lspconfig" },
   {
     "mason-org/mason.nvim",
+    event = "VeryLazy",
     dependencies = {
       "mason-org/mason-lspconfig.nvim",
       "neovim/nvim-lspconfig",
       {
         "WhoIsSethDaniel/mason-tool-installer.nvim",
         config = function()
-          require("mason").setup()
+          require("mason").setup({ PATH = "skip" }) -- init below sets PATH
 
           -- Mason has no linux-arm64 builds of these tools.
           local no_arm64 = { clangd = true, starpls = true, checkmake = true, fourmolu = true }
@@ -19,6 +20,8 @@ return {
               return not (is_arm64 and no_arm64[tool])
             end, require("config.packs").get_mason_tools()),
           })
+          -- The plugin only does this itself on VimEnter, which has already passed.
+          require("mason-tool-installer").run_on_start()
 
           require("mason-lspconfig").setup({
             automatic_enable = {
@@ -64,6 +67,9 @@ return {
       },
     },
     init = function()
+      -- Linters and rustaceanvim need Mason's tools before Mason itself loads.
+      vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+
       vim.keymap.set("n", "[d", function() vim.diagnostic.jump({ count = -1 }) end, { desc = "Prev diagnostic" })
       vim.keymap.set("n", "]d", function() vim.diagnostic.jump({ count = 1 }) end, { desc = "Next diagnostic" })
       vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
