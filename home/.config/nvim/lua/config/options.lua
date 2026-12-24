@@ -55,5 +55,4 @@ opt.listchars = "tab:› ,trail:•,extends:#,nbsp:." --  Highlight problematic 
 -- Memory, CPU
 --
 opt.history = 1000
-opt.lazyredraw = true
 opt.redrawtime = 3000
