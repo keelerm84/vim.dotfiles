@@ -122,6 +122,10 @@ return {
 }
 ```
 
+## Intelephense licence ##
+
+To use a paid Intelephense licence, put the key on the first line of `~/.config/nvim/intelephense-licence.txt`. The file is not part of this repository.
+
 ## Installation ##
 
 This configuration can be installed using homeshick. Once installed, the Neovim configuration will be placed in `~/.config/nvim`.

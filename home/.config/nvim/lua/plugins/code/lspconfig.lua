@@ -31,7 +31,12 @@ return {
             },
           })
 
+          -- The key lives outside the repo; without the file, intelephense runs unlicensed.
+          local licence_file = vim.fn.stdpath("config") .. "/intelephense-licence.txt"
+          local licence = vim.fn.filereadable(licence_file) == 1 and vim.fn.readfile(licence_file)[1] or nil
+
           vim.lsp.config("intelephense", {
+            init_options = { licenceKey = licence },
             settings = {
               intelephense = {
                 format = {
