@@ -69,7 +69,7 @@ return {
         sections = {
           lualine_c = {
             "filename",
-            "lsp_progress",
+            "lsp_status",
           },
           lualine_x = {
             {
