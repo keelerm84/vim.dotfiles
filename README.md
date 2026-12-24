@@ -87,14 +87,14 @@ language_packs = {}
 | `helm` | helm_ls, trivy |
 | `html` | html, cssls |
 | `java` | jdtls, google-java-format, sonarlint |
-| `javascript` | ts_ls, eslint_d, prettierd/prettier, stimulus_ls |
+| `javascript` | ts_ls, eslint_d, prettierd/prettier |
 | `json` | jsonls, jq, prettierd/prettier |
 | `latex` | ltex |
 | `lua` | lua_ls, stylua |
 | `make` | checkmake |
 | `php` | intelephense, php-cs-fixer, neotest-phpunit |
 | `protobuf` | buf |
-| `python` | ruff, pylsp, pyright, black, isort, neotest-python |
+| `python` | ruff, pyright, black, isort, neotest-python |
 | `ruby` | rubocop, neotest-rspec |
 | `rust` | rust_analyzer, rustaceanvim |
 | `shell` | beautysh, shfmt |

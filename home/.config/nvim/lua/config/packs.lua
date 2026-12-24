@@ -83,7 +83,7 @@ local languages = {
     parsers = { "java" },
   },
   javascript = {
-    mason = { "ts_ls", "eslint_d", "prettierd", "prettier", "stimulus_ls" },
+    mason = { "ts_ls", "eslint_d", "prettierd", "prettier" },
     formatters = { javascript = { "prettierd", "prettier", stop_after_first = true } },
     linters = { javascript = { "eslint_d" }, javascriptreact = { "eslint_d" } },
     parsers = { "javascript" },
@@ -125,7 +125,7 @@ local languages = {
     parsers = { "proto" },
   },
   python = {
-    mason = { "ruff", "pylsp", "pyright", "black", "isort" },
+    mason = { "ruff", "pyright", "black", "isort" },
     formatters = { python = { "isort", "black" } },
     linters = { python = { "pylint" } },
     parsers = { "python" },

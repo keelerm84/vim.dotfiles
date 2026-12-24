@@ -20,7 +20,16 @@ return {
             end, require("config.packs").get_mason_tools()),
           })
 
-          require("mason-lspconfig").setup()
+          require("mason-lspconfig").setup({
+            automatic_enable = {
+              exclude = {
+                "rust_analyzer", -- rustaceanvim starts its own client
+                "phpactor", -- intelephense covers PHP
+                "pylsp", -- pyright and ruff cover Python
+                "stimulus_ls",
+              },
+            },
+          })
 
           vim.lsp.config("lua_ls", {
             settings = {
