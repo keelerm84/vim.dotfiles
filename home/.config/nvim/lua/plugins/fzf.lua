@@ -23,7 +23,6 @@ return {
 
       { "<leader>b", ":Buffers<CR>", silent = true },
 
-      { "<leader>c", ":BCommits<CR>", silent = true },
       { "g<leader>c", ":Commits<CR>", silent = true },
     },
     init = function()
