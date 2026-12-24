@@ -14,10 +14,6 @@ return {
     end,
   },
 
-  {
-    'numToStr/Comment.nvim',
-    event = { "BufReadPre", "BufNewFile" },
-  },
   { 'mg979/vim-visual-multi' },
   { 'fweep/vim-tabber' },
 
