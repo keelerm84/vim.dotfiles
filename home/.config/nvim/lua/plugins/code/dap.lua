@@ -47,7 +47,7 @@ return {
         ensure_installed = {
           "codelldb",      -- Rust, C, C++
           "delve",         -- Go
-          "debugpy",       -- Python
+          "python",        -- Python (installs debugpy)
         },
         handlers = {},
       })
@@ -103,7 +103,7 @@ return {
       require("dap-go").setup()
 
       -- Python
-      require("dap-python").setup("python") -- or specify path to python with debugpy
+      require("dap-python").setup(vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python")
 
 
       -- Custom signs for breakpoints
